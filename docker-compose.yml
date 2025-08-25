@@ -1,0 +1,44 @@
+services:
+    redis:
+        hostname: redis
+        networks:
+            - server-network
+        image: redis:8
+        ports:
+            - "6379:6379"
+        command: ["sh", "-c", "exec redis-server --requirepass \"password\""]
+
+    db:
+        image: postgres:16-bullseye
+        ports:
+            - "5432:5432"
+        volumes:
+            - ./docker/db/data:/var/lib/postgresql/data
+            - ./docker/db/sql:/docker-entrypoint-initdb.d
+        environment:
+            - POSTGRES_USER=root
+            - POSTGRES_PASSWORD=password
+            - POSTGRES_DB=mirrim
+        networks:
+            - server-network
+
+    nginx:
+        image: nginx:alpine3.22
+        volumes:
+            - ./:/var/www
+            - ./docker/nginx:/etc/nginx/conf.d
+        ports:
+            - "80:80"
+        networks:
+            - server-network
+
+    php:
+        build: docker/php
+        volumes:
+            - ./:/var/www
+        networks:
+            - server-network
+
+networks:
+    server-network:
+        external: true
