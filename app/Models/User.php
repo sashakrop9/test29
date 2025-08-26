@@ -2,18 +2,30 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * Модель пользователя.
+ *
+ * @property int $id Идентификатор
+ * @property string $name Имя пользователя
+ * @property string $email Email
+ * @property string $password Хеш пароля
+ * @property string|null $remember_token Токен "запомнить меня"
+ * @property \Illuminate\Support\Carbon|null $email_verified_at Дата подтверждения email
+ * @property \Illuminate\Support\Carbon|null $created_at Дата создания
+ * @property \Illuminate\Support\Carbon|null $updated_at Дата обновления
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * Атрибуты, доступные для массового заполнения.
      *
      * @var list<string>
      */
@@ -24,7 +36,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * Атрибуты, скрытые при сериализации.
      *
      * @var list<string>
      */
@@ -34,7 +46,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * Касты атрибутов модели.
      *
      * @return array<string, string>
      */
